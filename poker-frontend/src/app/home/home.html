@@ -1,0 +1,135 @@
+
+<div class="page">
+
+  <!-- Header -->
+  <header class="header">
+    <h1>♠ Poker Hands</h1>
+    <p>Compare two poker hands and find the winner</p>
+  </header>
+
+  <!-- Game Information -->
+  <section class="game-info">
+    <div class="info-card">
+      <span>Game</span>
+      <h3>Texas Hold'em</h3>
+    </div>
+
+    <div class="info-card">
+      <span>Players</span>
+      <h3>2 Players</h3>
+    </div>
+
+    <div class="info-card">
+      <span>Cards</span>
+      <h3>5 Each</h3>
+    </div>
+  </section>
+
+  <!-- Poker Playing Area -->
+  <main class="poker-area">
+
+    <!-- Black Player -->
+    <section class="player-section">
+
+      <div class="player-heading">
+        <div class="avatar">♟</div>
+        <div>
+          <h2>Black</h2>
+          <p>Player 1</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="playing-card" *ngFor="let card of blackCards">
+          <ng-container *ngIf="gameStarted; else blankCard">
+            <span [class.red]="isRed(card)">
+              {{ getRank(card) }}
+            </span>
+            <span class="suit" [class.red]="isRed(card)">
+              {{ getSuit(card) }}
+            </span>
+          </ng-container>
+
+          <ng-template #blankCard>
+            <span>&nbsp;</span>
+            <span class="suit">&nbsp;</span>
+          </ng-template>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- VS Divider -->
+    <div class="vs-divider">
+      <span>VS</span>
+    </div>
+
+    <!-- White Player -->
+    <section class="player-section">
+
+      <div class="player-heading">
+        <div class="avatar">♟</div>
+        <div>
+          <h2>White</h2>
+          <p>Player 2</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <div class="playing-card" *ngFor="let card of whiteCards">
+          <ng-container *ngIf="gameStarted; else blankCard">
+            <span [class.red]="isRed(card)">
+              {{ getRank(card) }}
+            </span>
+            <span class="suit" [class.red]="isRed(card)">
+              {{ getSuit(card) }}
+            </span>
+          </ng-container>
+
+          <ng-template #blankCard>
+            <span>&nbsp;</span>
+            <span class="suit">&nbsp;</span>
+          </ng-template>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Game Result -->
+  <section class="result-section" *ngIf="result || message">
+
+    <span class="result-label">GAME RESULT</span>
+
+    <h2>{{ result }}</h2>
+
+    <p>{{ message }}</p>
+
+  </section>
+
+  <!-- Game Actions -->
+  <section class="actions">
+
+    <button
+      class="compare-btn"
+      (click)="compareHands()"
+      [disabled]="!gameStarted">
+      Compare Hands
+    </button>
+
+    <button
+      class="new-game-btn"
+      (click)="newGame()"
+      [disabled]="loading">
+      {{ loading ? 'Loading...' : '↻ New Game' }}
+    </button>
+
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>♠ Poker Hands | Test Your Poker Knowledge</p>
+  </footer>
+
+</div>
